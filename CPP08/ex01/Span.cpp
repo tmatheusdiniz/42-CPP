@@ -41,14 +41,14 @@ void Span::addNumber(int number)
 {
 	if (Span::_values.size() == _N)
 		throw std::runtime_error("It is not possible to surpass N numbers allocated.");
-	Span::_values.push_back(number);
+	_values.push_back(number);
 }
 
 int Span::shortestSpan()
 {
 	int shortest = std::numeric_limits<int>::max();
 	if (_values.size() == 0 || _values.size() == 1)
-		throw std::runtime_error("There isn't any number stored in Span");
+		throw std::runtime_error("There aren't at least two numbers stored in Span");
 	std::sort(_values.begin(), _values.end());
 	for (std::vector<int>::iterator it = _values.begin(); it != _values.end() - 1; ++it)
 	{
