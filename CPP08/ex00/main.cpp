@@ -1,6 +1,5 @@
 #include "easyfind.hpp"
-#include <deque>
-#include <set>
+#include <map>
 #include <stdexcept>
 #include <vector>
 
@@ -11,15 +10,25 @@ int main()
 	values.push_back(int(2));
 	values.push_back(int(4));
 	std::cout << "Contained value: " << easyfind(values, 4) << std::endl;
-	try
-	{
+	try {
 		std::cout << "throwing: " << easyfind(values, 3) << std::endl;
-	} catch (std::runtime_error& e)
-	{
+	}
+	catch (std::runtime_error& e) {
 		std::cout << e.what() << std::endl;
 	}
+	std::map<int, int> ordered_map;
+	ordered_map[0] = 1;
+	ordered_map[1] = 42;
+	ordered_map[2] = -10;
+	std::map<int, int>::iterator map_it = ordered_map.find(0);
+	while (map_it != ordered_map.end())
+	{
+		std::cout << map_it->second << std::endl;
+		++map_it;
+	}
 	std::vector<int>::iterator it =  values.begin();
-	std::cout << "First value: " << *it << std::endl;
-	it = values.end();
-	std::cout << "Last value: " << *(--it) << std::endl;
+	while (it != values.end()) {
+		std::cout << "Value: " << *it << std::endl;
+		it ++;
+	}
 }
