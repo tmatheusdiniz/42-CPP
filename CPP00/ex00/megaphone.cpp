@@ -18,7 +18,7 @@ int main (int v, char**str)
 {
 	if (v == 1)
 	{
-		std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << std::endl;
+		std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << std::endl; // here I am just using the stdout to print and then flush the buffer with std::endl, which is equivalent to std::flush
 		return (0);
 	}
 	else
